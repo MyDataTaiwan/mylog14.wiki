@@ -42,17 +42,37 @@ describe('Page', () => {
 }
 ```
 
+## Mocking
+In ideal situations, unit tests test code independent of any dependencies. This can be done through mocking. [Jasmine](https://jasmine.github.io/) framework provides a means of mocking objects through [spies](https://jasmine.github.io/api/edge/Spy.html).
+
+Method: 
+* `spyOn()`
+* `createSpy()`
+
+### Mocking Example
+Say we want to write a unit test for the `String.toUpperCase()`
+
+```typescript
+describe('String.toUpperCase()', () => {
+  it("should make string uppercase", () => {
+    var spytoUpperCase = spyOn(String.prototype, 'toUpperCase')
+    expect(utils.toUpperCase).toBeDefined();
+  });
+});
+
+```
+
 
 ## Sample Hello World Unit Test
 
-Method to Test
+### Method to Test
 ```typescript
 function helloworld() {
   return 'Hello World!';
 }
 ```
 
-Jasmine Test spec
+### Jasmine Test spec
 ```typescript
 describe('Hello World', () => {
   it('says hello', () => {
